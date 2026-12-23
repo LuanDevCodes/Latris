@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification text in English, used when the phone is not set to Portuguese -->
+<resources>
+    <string name="channel_ongoing">Latris is running (ongoing)</string>
+    <string name="channel_daily">Daily notification</string>
+    <string name="running">Latris is running</string>
+    <string name="all_good">Latris: all good</string>
+    <string name="problem">Latris: there is a problem</string>
+    <string name="running_for">Running for %1$s.</string>
+    <string name="sensors_failed">The sensors failed.</string>
+    <string name="no_flashlight">Flashlight not found.</string>
+</resources>

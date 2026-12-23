@@ -1,70 +1,75 @@
 <h1 align="center">
-  <img src="icone/latris.png" width="40" valign="middle" alt="Ícone do Latris">
-  Latris - Ligar a lanterna de forma fácil
+  <img src="assets/latris.png" width="40" valign="middle" alt="Latris icon">
+  Latris - Turn on the flashlight the easy way
 </h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Versão-v1.4-brightgreen" alt="Versão: v1.4">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMyAxaDEzdjlsLTcgN3Y2SDN6TTYgNXYyaDdWNXpNNiA5djJoNVY5eiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMSAxOGw4LTggNCA0LTggOC01IDF6Ii8%2BPC9zdmc%2B" alt="License: GPLv3"></a>
+  <img src="https://img.shields.io/badge/Version-v1.5-brightgreen?logo=git&logoColor=white" alt="Version: v1.5">
   <img src="https://img.shields.io/badge/Android-13-3DDC84?logo=android&logoColor=white" alt="Android 13">
-  <img src="https://img.shields.io/badge/Java-sem%20Gradle-E76F00" alt="Java sem Gradle">
-  <img src="https://img.shields.io/badge/Root-não%20precisa-blue" alt="Não precisa de root">
-  <img src="https://img.shields.io/badge/Testado%20no-Galaxy%20M62-8A63D2" alt="Testado no Galaxy M62">
+  <img src="https://img.shields.io/badge/Java-no%20Gradle-E76F00?logo=openjdk&logoColor=white" alt="Java without Gradle">
+  <img src="https://img.shields.io/badge/Root-not%20needed-blue?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik03IDExVjdhNSA1IDAgMCAxIDEwIDB2NCIvPjxwYXRoIGZpbGw9IiNmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTMgMTBoMTh2MTNIM3pNMTAuNSAxNHY1aDN2LTV6Ii8%2BPC9zdmc%2B" alt="Root is not needed">
+  <img src="https://img.shields.io/badge/Tested%20on-Galaxy%20M62-8A63D2?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNyAwaDEwYTIgMiAwIDAgMSAyIDJ2MjBhMiAyIDAgMCAxLTIgMkg3YTIgMiAwIDAgMS0yLTJWMmEyIDIgMCAwIDEgMi0yek03LjUgNHYxNGg5VjR6TTEwLjUgMjB2Mmgzdi0yeiIvPjwvc3ZnPg%3D%3D" alt="Tested on the Galaxy M62">
 </p>
 
 <p align="center">
-  <img src="icone/haja_luz.png" width="240" alt="Um mago a cavalo erguendo um cajado que brilha no escuro">
-  <br>
-  <sub><i>Haja luz</i></sub>
+  <sub>English &nbsp;|&nbsp; <a href="README_Translates/README_portuguese.md">Português (Brasil)</a></sub>
 </p>
 
-## = Descrição do Projeto
-Os celulares da Motorola acendem a lanterna quando você os chacoalha duas vezes. O Latris leva uma função parecida para o Samsung Galaxy M62, sem root.
+<p align="center">
+  <img src="assets/haja_luz.png" width="240" alt="A wizard on horseback raising a staff that glows in the dark">
+  <br>
+  <sub><i>Let there be light</i></sub>
+</p>
 
-Ele não tem tela, é um serviço que fica em segundo plano, percebe o gesto e acende ou apaga a lanterna, mesmo com a tela desligada. O projeto nasceu de uma vontade pessoal e serve também como estudo de Java e Android.
+## = Project Description
+Motorola phones turn on the flashlight when you shake them twice. Latris brings a similar feature to the Samsung Galaxy M62, without root.
 
-## § Funcionalidades
-- **Gesto duplo**: chacoalhe o celular duas vezes de lado, com firmeza. Repita para apagar.
-- **Funciona com a tela apagada**: o próprio movimento acorda o app.
-- **Vibração curta**: avisa quando a lanterna muda.
-- **Aviso diário**: a partir das 09:00, uma notificação diz se está tudo certo e há quanto tempo o app está ligado.
-- **Volta sozinho**: religa depois de reiniciar o celular, após o primeiro desbloqueio.
-- **Privacidade**: não pede acesso à internet, à câmera, aos arquivos nem à localização.
+It has no interface: it is a service that stays in the background, notices the gesture and turns the flashlight on or off, even with the screen off. The project was born from a personal wish and is also a way of studying Java and Android.
 
-## ° Como Funciona
-1. **Repouso**: o processador dorme, e o acelerômetro guarda as leituras na própria memória.
-2. **Despertar**: os sensores "pegar o aparelho" e "inclinação" acordam o app quando há movimento.
-3. **Leitura**: por 3 segundos, o app lê o que foi guardado, inclusive o que aconteceu antes de acordar.
-4. **Decisão**: o detector olha só o eixo X (o lado curto da tela) e procura o vai e vem.
+## § Features
+- **Double shake**: shake the phone sideways twice, firmly. Repeat to turn it off.
+- **Works with the screen off**: the movement itself wakes the app.
+- **Short vibration**: lets you know when the flashlight turns on or off, even in silent mode.
+- **Daily notification**: from 09:00 onward, a notification tells you whether everything is fine and how long the app has been running.
+- **Starts again by itself**: it comes back after the phone restarts, once you unlock it for the first time.
+- **Privacy**: it does not ask for access to the internet, the camera, your files or your location.
 
-O gesto é aceito quando a força muda de lado **4 vezes**, com pelo menos **28 m/s²** em cada lado e no máximo **0,65 s** do primeiro ao último. Esses valores foram calibrados com gestos gravados no aparelho e ficam no topo do `Detector.java`.
+## ° How It Works
+1. **Rest**: the processor sleeps, and the accelerometer stores the readings in its own memory.
+2. **Wake-up**: the "pick up" and "tilt" sensors wake the app when there is movement.
+3. **Reading**: for 3 seconds, the app reads what was stored, including what happened before it woke up.
+4. **Decision**: the detector looks only at the X axis (the short side of the screen) and searches for the back-and-forth movement.
 
-## ▪ Estrutura do Projeto
-| Caminho | Responsabilidade |
+The gesture is accepted when the force hits **4 alternating sides**, with at least **28 m/s²** on each side and no more than **0.65 s** from the first to the last. These values were calibrated with gestures recorded on the phone, and they are at the top of `Detector.java`.
+
+## ▪ Project Structure
+| Path | Responsibility |
 |---|---|
-| `app/AndroidManifest.xml` | A ficha do app com nome, permissões e serviços |
-| `app/src/.../Detector.java` | Decide se o movimento é o gesto. Não depende do Android |
-| `app/src/.../Vigia.java` | O serviço: sensores, lanterna, notificações e registro |
-| `app/src/.../Despertador.java` | Religa o serviço ao iniciar o celular e às 09:00 para a notificação |
-| `app/res/` | Ícones do app e da notificação |
-| `icone/` | O ícone original, usado neste README |
-| `scripts/` | Compilar, assinar, instalar e ver o registro |
-| `ferramentas/comum.sh` | Funções usadas pelos scripts |
-| `config.sh` | Modelo do celular, nomes e caminhos |
+| `app/AndroidManifest.xml` | The app's ID card, with its name, permissions and services |
+| `app/src/.../Detector.java` | Decides whether the movement is the gesture. Does not depend on Android |
+| `app/src/.../Watcher.java` | The service: sensors, flashlight, notifications and log |
+| `app/src/.../WakeReceiver.java` | Restarts the service when the phone starts, and at 09:00 for the notification |
+| `app/res/` | App and notification icons, and the text in English and Portuguese |
+| `assets/` | Images used in this README |
+| `scripts/` | Build, sign and install the app, and view the log |
+| `tools/common.sh` | Functions used by the scripts |
+| `config.sh` | Phone model, names and paths |
 
-## + Como Compilar e Instalar
+## + How to Build and Install
 
-Siga os passos na ordem. Do passo 3 em diante, rode tudo dentro da pasta do projeto.
+Follow the steps in order. After downloading the project, run everything from inside its folder.
 
-### Onde funciona
-| Sistema | Situação |
+### Where it works
+| System | Status |
 |---|---|
-| **CachyOS** (base Arch), Java 21 | [✓] Testado |
-| Arch, Ubuntu 22.04+, Linux Mint 21+, Debian 13, Fedora 44, openSUSE | Deve funcionar, mas não foi testado (uso a distro acima) |
-| Alpine Linux e PCs com processador ARM | [✗] Não funciona, pois as ferramentas do Google não rodam neles |
-| Windows e macOS | [✗] Os scripts foram feitos só para Linux |
+| **CachyOS** (Arch-based), Java 21 | [✓] Tested |
+| Arch, Ubuntu 22.04+, Linux Mint 21+, Debian 13, Fedora 44, openSUSE | Should work, but has not been tested (I use the distribution above) |
+| Alpine Linux and PCs with ARM processors | [✗] Does not work, because Google's tools do not run on them |
+| Windows and macOS | [✗] The scripts were made only for Linux |
 
-### Instalar os programas
-São o Java (JDK), o ADB, o `git`, o `curl` e o `unzip`. Rode apenas o comando da sua distro:
+### Install the programs
+You need Java (JDK), ADB, `git`, `curl` and `unzip`. Run only the command for your distribution:
 
 **Arch, CachyOS, Manjaro**
 ```bash
@@ -86,92 +91,110 @@ sudo dnf install java-25-openjdk-devel android-tools git curl unzip
 sudo zypper install java-21-openjdk-devel android-tools git curl unzip
 ```
 
-### Baixar o projeto
+### Download the project
 ```bash
 git clone https://github.com/LuanDevCodes/Latris.git
 cd Latris
 ```
 
-### Baixar as ferramentas do Android
-São duas partes do SDK oficial do Google, cerca de 130 MB no total. Ao baixar, você aceita a [licença do SDK](https://developer.android.com/studio/terms).
+### Download the Android tools
+These are two parts of Google's official SDK, about 130 MB in total. Read the [SDK license](https://developer.android.com/studio/terms) first: by using these tools, you accept it.
 
 ```bash
-mkdir -p ferramentas/android-sdk/platforms ferramentas/android-sdk/build-tools
+mkdir -p tools/android-sdk/platforms tools/android-sdk/build-tools
 curl -fO https://dl.google.com/android/repository/platform-33-ext3_r03.zip
 curl -fO https://dl.google.com/android/repository/build-tools_r36_linux.zip
-unzip -q platform-33-ext3_r03.zip -d ferramentas/android-sdk/platforms
-unzip -q build-tools_r36_linux.zip -d ferramentas/android-sdk/build-tools
+unzip -q platform-33-ext3_r03.zip -d tools/android-sdk/platforms
+unzip -q build-tools_r36_linux.zip -d tools/android-sdk/build-tools
 ```
 
-### Compilar
+### Build
 ```bash
-scripts/compilar.sh
+scripts/build.sh
 ```
-Se deu certo, termina com `Pronto. Agora rode o assinar.sh`.
+If it works, the output ends with `Done. Now run sign.sh`.
 
-### Assinar
+### Sign
 ```bash
-scripts/assinar.sh
+scripts/sign.sh
 ```
-Na primeira vez, ele cria uma chave e pede para você inventar uma senha. Ela não aparece enquanto você digita. A chave fica fora do projeto, em `../ferramentas/chave-apps/`. Guarde pois as próximas atualizações do app precisam dela.
+The first time, it creates a key and asks you to choose a password, which is not shown while you type. The key stays outside the project, in `../latris-key/`. Keep both the key and the password safe, because future updates of the app need them.
 
-### Preparar o celular
-1. Em **Configurações > Sobre o telefone > Informações do software**, toque 7 vezes em **Número de compilação**.
-2. Volte e, em **Opções do desenvolvedor**, ligue a **Depuração USB**.
-3. Conecte o cabo e aceite o aviso que aparece na tela.
-4. Confira a conexão:
+### Prepare the phone
+1. In **Settings > About phone > Software information**, tap **Build number** 7 times.
+2. Go back to **Settings** and, in **Developer options**, turn on **USB debugging**.
+3. Connect the cable and accept the prompt that appears on the screen.
+4. Check the connection:
 
 ```bash
 adb devices
 ```
-O número do celular deve aparecer com `device` ao lado. Se aparecer `unauthorized`, falta aceitar o aviso na tela.
+The phone's serial number should appear with `device` next to it. If it shows `unauthorized`, you still need to accept the prompt on the screen.
 
-### Instalar
+### Install
 ```bash
-scripts/instalar.sh
+scripts/install.sh
 ```
-A notificação "Latris ligado" aparece no celular. Desconecte o cabo, chacoalhe duas vezes e haja luz!
+The "Latris is running" notification appears on the phone. Unplug the cable, shake the phone twice and let there be light!
 
-### Resumo dos scripts
-| Script | O que faz |
+### Script summary
+| Script | What it does |
 |---|---|
-| `compilar.sh` | Transforma o Java em um APK sem assinatura |
-| `assinar.sh` | Assina o APK. Na primeira vez, cria a chave e pede uma senha |
-| `instalar.sh` | Instala, liga o serviço e deixa a bateria do app "sem restrição" por padrão |
-| `ver-registro.sh` | Mostra o estado do app e os últimos gestos |
+| `build.sh` | Turns the Java code into an unsigned APK |
+| `sign.sh` | Signs the APK. The first time, it creates the key and asks for a password |
+| `install.sh` | Installs the app, allows its notifications, starts the service and sets its battery usage to "unrestricted", which may increase consumption |
+| `view-log.sh` | Shows the app status and the latest gestures |
 
-### Desinstalar
+### Custom paths (optional)
+Most people can skip this. If your ADB or your signing key is somewhere else, create a file named `config.local.sh` next to `config.sh`, with only the lines you need:
+
+```sh
+ADB="/path/to/adb"
+KEY="/path/to/key.p12"
+```
+These values replace the defaults in `config.sh`. Git ignores this file, so it stays only on your PC.
+
+### Uninstall
 ```bash
 adb uninstall io.github.luandevcodes.latris
 ```
 
-## • Registro
-O app anota os acontecimentos na sua pasta privada no celular. Para ver:
+## • Log
+The app keeps a log of what happens, stored in its private folder on the phone. To see it:
 
 ```bash
-scripts/ver-registro.sh
+scripts/view-log.sh
 ```
 
-| Palavra | Significado |
+| Word | Meaning |
 |---|---|
-| `GESTO` | Acionou a lanterna |
-| `QUASE` | O movimento foi parecido, mas não o bastante |
-| `VELHO` | O app soube do gesto tarde demais e o ignorou |
+| `GESTURE` | The gesture was accepted, and the app tried to toggle the flashlight |
+| `ALMOST` | The movement was close to the gesture, but not close enough |
+| `STALE` | The app noticed the gesture too late and ignored it |
 
-`scripts/ver-registro.sh leituras` mostra os números do acelerômetro de cada caso, úteis para calibrar.
+`scripts/view-log.sh readings` shows the accelerometer readings for each case, which are useful for calibration.
 
-## ! Limitações
-- **Um aparelho só**: foi testado apenas no Galaxy M62 (SM-M625F) com Android 13, e os scripts recusam outros modelos. Para tentar em outro, mude `MODELO_PADRAO` no `config.sh`. O celular precisa ter ao menos um dos dois sensores que o acordam. Testei apenas nesse modelo e não pretendo validar em outros por hora.
-- **Círculos muito rápidos** (3 voltas por segundo ou mais) acionaram a lanterna nas simulações.
-- **Gestos lentos** podem ser recusados.
-- **Bateria**: o gasto no dia a dia ainda não foi medido de forma completa, analisarei com mais calma com o decorrer do tempo.
-- **Câmera aberta**: a lanterna pode não acender enquanto outro app usa a câmera.
+## ! Limitations
+- **A single phone**: it was tested only on the Galaxy M62 (SM-M625F) with Android 13, and the scripts refuse other models. To try another one, change `MODEL_PATTERN` in `config.sh`. The phone needs at least one of the two sensors that wake the app. I do not plan to test other models for now.
+- **Fast circles** (from about 2.3 turns per second, depending on their size) triggered the flashlight in simulations.
+- **Slow gestures** may not be recognized.
+- **Battery**: everyday battery use has not been fully measured yet. I will look into it more carefully over time.
+- **Camera in use**: the flashlight may not turn on while another app is using the camera.
 
-## ◉ Créditos
-- **[Chop Torch](https://github.com/santanu19911013-svg/chop-torch)**: a ideia de detectar o gesto pela alternância no eixo X.
-- Projeto criado com o auxílio de inteligência artificial (IA), sem omitir seu uso no código e nos testes.
+## ◉ Credits
+- **[Chop Torch](https://github.com/santanu19911013-svg/chop-torch)**, by santanu19911013-svg (GPLv3): its source code was studied while making Latris. The approach of detecting the gesture along the X axis, the 0.35 s pause and the 0.75 s cooldown come from it. The detector was rewritten and calibrated for the Galaxy M62 in December 2026.
+- **Artificial intelligence (AI)**: much of the code, tests and documentation was written with the help of AI, especially Claude by Anthropic, and directed, reviewed and tested on the phone by LuanDevCodes.
+- **Latris icon**: made by me, under the same license as the project.
 
-Este projeto é independente e não tem vínculo com a Motorola nem com a Samsung. As marcas citadas pertencem aos seus donos.
+This project is independent and is not affiliated with, sponsored by or endorsed by Motorola, Samsung or Google. Android is a trademark of Google LLC. Other trademarks belong to their respective owners and are mentioned only to describe the gesture and compatibility.
+
+---
+
+## ◈ License
+
+**Latris** is licensed under the **[GNU General Public License v3.0 (GPLv3)](LICENSE)**, version 3 only. Anyone may use, study, modify and share it, as long as the versions they distribute stay under the same license, with the source code available.
+
+This software is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the [LICENSE](LICENSE) file for more details.
 
 ---
 

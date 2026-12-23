@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ícone da notificação como uma lanterna com três raios, o Android só usa o contorno,
-     em uma cor, por isso tudo é branco. -->
+<!-- Notification icon: a flashlight with three rays. Android only uses the silhouette,
+     in a single color, which is why everything is white -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
 
-    <!-- Raios de luz -->
+    <!-- Rays of light -->
     <path
         android:strokeColor="#FFFFFFFF"
         android:strokeWidth="1.8"
         android:strokeLineCap="round"
         android:pathData="M12,1.5 L12,4 M6.2,2.8 L7.6,4.9 M17.8,2.8 L16.4,4.9" />
-    <!-- Cabeça da lanterna -->
+    <!-- Flashlight head -->
     <path
         android:fillColor="#FFFFFFFF"
         android:pathData="M6.5,7 L17.5,7 L17.5,9.5 L15,13 L9,13 L6.5,9.5 Z" />
-    <!-- Cabo, com um furo no lugar do botão -->
+    <!-- Handle, with a hole in place of the button -->
     <path
         android:fillColor="#FFFFFFFF"
         android:fillType="evenOdd"

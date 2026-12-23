@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Back layer of the app icon, just the color. Android trims the corners by itself -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#7CD7E9" />
+</shape>

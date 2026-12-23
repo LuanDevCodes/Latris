@@ -1,81 +1,89 @@
+// Latris - toggles the flashlight with a double shake
+// SPDX-License-Identifier: GPL-3.0-only
+// No warranty, see the LICENSE file
+//
+// Based in part on the approach of Chop Torch, by santanu19911013-svg (GPLv3)
+// https://github.com/santanu19911013-svg/chop-torch
+// Rewritten and calibrated for the Galaxy M62
+
 package io.github.luandevcodes.latris;
 
-// Decide se um movimento é o gesto de "duas chacoalhadas"
-// Não usa nada do Android, então dá para testar no PC com leituras gravadas
+// Decides whether a movement is the "double shake" gesture
+// It uses nothing from Android, so it can be tested on a PC with recorded readings
 //
-// Ideia (a mesma do projeto aberto Chop Torch), no gesto da Motorola, o celular
-// vai e volta de lado, no eixo X (o lado curto da tela). Cada chacoalhada empurra
-// o X com força para um lado e depois para o outro. Duas chacoalhadas = 4 lados
-// Caminhar mexe mais os eixos Y e Z, e um círculo não alterna o X tão depressa
+// How it works, following the approach of Chop Torch: in Motorola's gesture, the
+// phone moves from side to side along the X axis (the short side of the screen). Each
+// shake pushes X hard to one side and then to the other. Two shakes = 4 sides
+// Walking mostly moves the Y and Z axes, and a circle does not alternate X as quickly
 class Detector {
 
-    static final int NADA = 0, GESTO = 1, QUASE = 2;
+    static final int NOTHING = 0, GESTURE = 1, ALMOST = 2;
 
-    // ===== Ajustes de sensibilidade =====
-    static final float LIMITE_X = 28f;        // força mínima de cada lado, em m/s² (cerca de 3 g)
-    static final int LADOS_MINIMOS = 4;       // esquerda, direita, esquerda, direita
-    static final long PAUSA_MAXIMA = 350_000_000L;     // 0,35 s sem força encerra o gesto
-    static final long TEMPO_MAXIMO = 650_000_000L;     // do 1º ao 4º lado, no máximo 0,65 s
-    static final long DESCANSO = 750_000_000L;         // tempo mínimo entre dois acionamentos
+    // ===== Sensitivity settings =====
+    static final float X_LIMIT = 28f;        // minimum force on each side, in m/s² (about 3 g)
+    static final int MIN_SIDES = 4;          // left, right, left, right
+    static final long MAX_PAUSE = 350_000_000L;     // 0.35 s without force ends the gesture
+    static final long MAX_TIME = 650_000_000L;      // from the 1st to the 4th side, at most 0.65 s
+    static final long COOLDOWN = 750_000_000L;      // minimum time between two activations
 
-    private int ladoAtual = 0;                // +1 direita, -1 esquerda, 0 nenhum
-    private int lados = 0;
-    private boolean jaDisparou = false;
-    private long ultimoForte = 0;
-    private long ultimoGesto = -DESCANSO;
+    private int currentSide = 0;             // +1 right, -1 left, 0 none
+    private int sides = 0;
+    private boolean alreadyFired = false;
+    private long lastStrong = 0;
+    private long lastGesture = -COOLDOWN;
 
-    // Hora em que cada um dos últimos lados começou
-    private final long[] inicios = new long[LADOS_MINIMOS];
+    // Time at which each of the latest sides began
+    private final long[] starts = new long[MIN_SIDES];
 
-    // Dados do último movimento, para o registro
-    int ladosContados = 0;
-    float maiorForca = 0;
+    // Data about the latest movement, for the log
+    int countedSides = 0;
+    float peakForce = 0;
 
-    // Esquece o movimento atual, para o próximo gesto começar do zero
-    void recomecar() {
-        lados = 0;
-        ladoAtual = 0;
-        jaDisparou = false;
-        ultimoGesto = -DESCANSO;
+    // Forgets the current movement, so that the next gesture starts from scratch
+    void reset() {
+        sides = 0;
+        currentSide = 0;
+        alreadyFired = false;
+        lastGesture = -COOLDOWN;
     }
 
-    // Recebe uma leitura (hora em nanossegundos) e responde NADA, GESTO ou QUASE
-    int ler(long hora, float x) {
-        int resposta = NADA;
+    // Takes one reading (time in nanoseconds) and returns NOTHING, GESTURE or ALMOST
+    int read(long time, float x) {
+        int result = NOTHING;
 
-        // Ficou calmo, encerra o movimento anterior
-        if (lados > 0 && hora - ultimoForte > PAUSA_MAXIMA) {
-            ladosContados = lados;
-            if (!jaDisparou && lados >= LADOS_MINIMOS - 1) resposta = QUASE;
-            lados = 0;
-            ladoAtual = 0;
-            jaDisparou = false;
+        // The phone calmed down, so the previous movement is over
+        if (sides > 0 && time - lastStrong > MAX_PAUSE) {
+            countedSides = sides;
+            if (!alreadyFired && sides >= MIN_SIDES - 1) result = ALMOST;
+            sides = 0;
+            currentSide = 0;
+            alreadyFired = false;
         }
 
-        float forca = Math.abs(x);
-        if (forca < LIMITE_X) return resposta;
+        float force = Math.abs(x);
+        if (force < X_LIMIT) return result;
 
-        if (lados == 0) maiorForca = 0;
-        maiorForca = Math.max(maiorForca, forca);
-        ultimoForte = hora;
+        if (sides == 0) peakForce = 0;
+        peakForce = Math.max(peakForce, force);
+        lastStrong = time;
 
-        int lado = x > 0 ? 1 : -1;
-        if (lado == ladoAtual) return resposta;   // ainda é o mesmo lado
+        int side = x > 0 ? 1 : -1;
+        if (side == currentSide) return result;   // still the same side
 
-        // Mudou de lado, anota a hora, reaproveitando as posições da lista
-        ladoAtual = lado;
-        inicios[lados % LADOS_MINIMOS] = hora;
-        lados++;
+        // The side changed: store the time, reusing the slots in the array
+        currentSide = side;
+        starts[sides % MIN_SIDES] = time;
+        sides++;
 
-        if (jaDisparou || lados < LADOS_MINIMOS || hora - ultimoGesto < DESCANSO) return resposta;
+        if (alreadyFired || sides < MIN_SIDES || time - lastGesture < COOLDOWN) return result;
 
-        // Os últimos 4 lados precisam ter sido rápidos
-        long primeiro = inicios[lados % LADOS_MINIMOS];
-        if (hora - primeiro > TEMPO_MAXIMO) return resposta;
+        // The last 4 sides must have been quick
+        long first = starts[sides % MIN_SIDES];
+        if (time - first > MAX_TIME) return result;
 
-        jaDisparou = true;   // continuar chacoalhando não aciona de novo
-        ultimoGesto = hora;
-        ladosContados = lados;
-        return GESTO;
+        alreadyFired = true;   // shaking on and on does not trigger it again
+        lastGesture = time;
+        countedSides = sides;
+        return GESTURE;
     }
 }

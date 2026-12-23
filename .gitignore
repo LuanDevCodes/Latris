@@ -1,39 +1,43 @@
-# O que será ignorado automaticamente do repositório remoto
+# What is automatically left out of the remote repository
 *.p12
 *.pfx
 *.jks
 *.keystore
 *.pem
 *.key
-chave-apps/
+latris-key/
 adbkey*
-dados/
 .env*
 credentials.json
 local.properties
-relatorios/
-registro*.txt
-leituras*.txt
 
-# App de teste usado só para descobrir como os sensores funcionam
-app-teste/
+# Paths that only make sense on each person's PC
+config.local.sh
 
-# Instruções para as IAs usadas no projeto (majoritariamente a Claude)
+# Sensor data and reports from my phone
+reports/
+log*.txt
+readings*.txt
+
+# Test app, used only to find out how the sensors work
+test-app/
+
+# Instructions for the AI tools used in the project (mostly Claude)
 CLAUDE.md
 .claude/
 
-# Tudo aqui é criado pelo 'compilar.sh' e não faz sentido ir pro repositório
-compilado/
+# Everything here is created by 'build.sh', so it does not belong in the repository
+build/
 *.apk
 *.idsig
 *.dex
 *.class
 
-# SDK do Android (cada pessoa baixa o seu, detalhado no README)
-ferramentas/android-sdk/
+# Android SDK (everyone downloads their own, as explained in the README)
+tools/android-sdk/
 *.zip
 
-# Editores e sistema
+# Editors and system
 .vscode/
 .idea/
 .directory

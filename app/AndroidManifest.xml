@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- O manifesto é a "ficha" do app e diz ao Android o que ele é e o que pode usar -->
+<!-- The manifest is the app's "ID card": it tells Android what the app is and what it may use -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="io.github.luandevcodes.latris"
-    android:versionCode="5"
-    android:versionName="1.4">
+    android:versionCode="6"
+    android:versionName="1.5">
 
     <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="33" />
 
-    <!-- Rodar em segundo plano e mostrar notificações -->
+    <!-- Run in the background and show notifications -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    
-    <!-- Segurar o processador acordado por alguns segundos -->
+
+    <!-- Keep the processor awake for a few seconds -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    
-    <!-- Vibrar ao acionar e voltar sozinho quando o celular liga -->
+
+    <!-- Vibrate when toggling, and start again by itself after the phone restarts -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:label="Latris"
-        android:icon="@mipmap/icone"
+        android:icon="@mipmap/icon"
         android:allowBackup="false">
 
-        <!-- A permissão DUMP faz só o ADB (ou o sistema) conseguir iniciar o serviço -->
+        <!-- The DUMP permission lets only ADB (or the system) start the service -->
         <service
-            android:name=".Vigia"
+            android:name=".Watcher"
             android:exported="true"
             android:permission="android.permission.DUMP" />
 
-        <!-- Acorda o vigia quando o celular liga, quando o app é atualizado e às 09:00 -->
+        <!-- Wakes the watcher when the phone starts, when the app is updated and at 09:00 -->
         <receiver
-            android:name=".Despertador"
+            android:name=".WakeReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
