@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Camada de trás do ícone do app, só a cor. O Android recorta os cantos sozinho -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#FF7CD7E9" />
+</shape>
