@@ -182,8 +182,8 @@ scripts/view-log.sh
 - **Camera in use**: the flashlight may not turn on while another app is using the camera.
 
 ## ◉ Credits
-- **[Chop Torch](https://github.com/santanu19911013-svg/chop-torch)**, by santanu19911013-svg (GPLv3): its source code was studied while making Latris. The approach of detecting the gesture along the X axis, the 0.35 s pause and the 0.75 s cooldown come from it. The detector was rewritten and calibrated for the Galaxy M62 in December 2026.
-- **Artificial intelligence (AI)**: much of the code, tests and documentation was written with the help of AI, especially Claude by Anthropic, and directed, reviewed and tested on the phone by LuanDevCodes.
+- **[Chop Torch](https://github.com/santanu19911013-svg/chop-torch)**, by santanu19911013-svg (GPLv3): its source code was studied while making Latris. The approach of detecting the gesture along the X axis, the 0.35 s pause and the 0.75 s cooldown come from it. The detector was rewritten and calibrated for the Galaxy M62.
+- **Artificial intelligence (AI)**: much of the code, tests and documentation was written with the help of AI, especially Claude by Anthropic, and directed, reviewed and tested on the phone by me.
 - **Latris icon**: made by me, under the same license as the project.
 
 This project is independent and is not affiliated with, sponsored by or endorsed by Motorola, Samsung or Google. Android is a trademark of Google LLC. Other trademarks belong to their respective owners and are mentioned only to describe the gesture and compatibility.
