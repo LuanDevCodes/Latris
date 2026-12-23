@@ -1,0 +1,41 @@
+# O que será ignorado automaticamente do repositório remoto
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pem
+*.key
+chave-apps/
+adbkey*
+dados/
+.env*
+credentials.json
+local.properties
+relatorios/
+registro*.txt
+leituras*.txt
+
+# App de teste usado só para descobrir como os sensores funcionam
+app-teste/
+
+# Instruções para as IAs usadas no projeto (majoritariamente a Claude)
+CLAUDE.md
+.claude/
+
+# Tudo aqui é criado pelo 'compilar.sh' e não faz sentido ir pro repositório
+compilado/
+*.apk
+*.idsig
+*.dex
+*.class
+
+# SDK do Android (cada pessoa baixa o seu, detalhado no README)
+ferramentas/android-sdk/
+*.zip
+
+# Editores e sistema
+.vscode/
+.idea/
+.directory
+.DS_Store
+*~
