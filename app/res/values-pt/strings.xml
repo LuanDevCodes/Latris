@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Notification text in Portuguese, used when the phone is set to Portuguese -->
+<!-- Text in Portuguese, used when the phone is set to Portuguese
+     The text of the screen itself is in app/screen/script.js -->
 <resources>
-    <string name="channel_ongoing">Latris ligado (notificação fixa)</string>
-    <string name="channel_daily">Aviso diário</string>
-    <string name="running">Latris ligado</string>
-    <string name="all_good">Latris: tudo certo</string>
-    <string name="problem">Latris: há um problema</string>
-    <string name="running_for">Ligado há %1$s.</string>
-    <string name="sensors_failed">Os sensores falharam.</string>
-    <string name="no_flashlight">Lanterna não encontrada.</string>
+    <string name="language">pt</string>
+    <string name="channel_ongoing">Latris ligada (notificação fixa)</string>
+    <string name="running">Latris ligada</string>
+    <string name="no_webview">A Latris precisa do "Android System WebView" para mostrar a tela. Ative-o ou atualize-o na Play Store.</string>
 </resources>

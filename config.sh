@@ -1,9 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
-# Settings for the Galaxy M62 (the phone used to test the app), loaded by the scripts
-
-MODEL_NAME="Galaxy M62"
-MODEL_PATTERN="M625F"          # text expected in 'ro.product.model'
+# Project settings, loaded by the scripts
 
 # Latris, the flashlight app
 PACKAGE="io.github.luandevcodes.latris"

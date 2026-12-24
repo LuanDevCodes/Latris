@@ -1,0 +1,277 @@
+/* Latris - toggles the flashlight with a double shake
+   SPDX-License-Identifier: GPL-3.0-only
+
+   Only uses CSS that also works on the older browsers of Android 8 */
+
+/* ===== Colors: light off ===== */
+body {
+  --night: #06303A;      /* background */
+  --light: #BAF4FF;      /* beam of light */
+  --text: #BAF4FF;
+  --lens: #3F8494;       /* glass of the lamp */
+  --switch-off: #3F8494;
+  --switch-on: #7CD7E9;
+}
+
+/* ===== Colors: light on ===== */
+body.on {
+  --text: #04252D;
+  --lens: #BAF4FF;
+  --switch-off: #5D8A95;
+  --switch-on: #04252D;
+}
+
+/* Android may stop Latris: the light turns yellow, like a weak battery */
+body.risk { --light: #FAC775; --switch-off: #4F7682; }
+
+/* ===== Page ===== */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  position: relative;
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  background: var(--night);
+  color: var(--text);
+  font: 16px/1.35 sans-serif;
+  transition: color .45s;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 28px 26px 16px;
+}
+
+h1 { margin: 0; font-size: 21px; font-weight: 500; }
+
+#status { margin: 30px 0 4px; font-size: 30px; line-height: 1.2; font-weight: 500; }
+
+#hint { min-height: 2.8em; margin: 0 0 28px; font-size: 14px; line-height: 1.4; }
+
+button {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible, input:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
+/* The lamp is over the light and over the dark, so its outline needs a color seen on both */
+#lamp:focus-visible { outline-color: #5D8A95; }
+
+/* ===== Beam of light ===== */
+/* script.js fills --lamp (where the light is born) and --open (where it gets to full width) */
+#beam {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: var(--light);
+  -webkit-clip-path: polygon(calc(50% - 45px) var(--lamp), calc(50% + 45px) var(--lamp), calc(50% + 45px) var(--lamp), calc(50% + 45px) var(--lamp), calc(50% - 45px) var(--lamp), calc(50% - 45px) var(--lamp));
+  clip-path: polygon(calc(50% - 45px) var(--lamp), calc(50% + 45px) var(--lamp), calc(50% + 45px) var(--lamp), calc(50% + 45px) var(--lamp), calc(50% - 45px) var(--lamp), calc(50% - 45px) var(--lamp));
+  transition: clip-path .6s cubic-bezier(.2, .8, .3, 1), background-color .4s;
+}
+
+.on #beam {
+  -webkit-clip-path: polygon(calc(50% - 45px) var(--lamp), calc(50% + 45px) var(--lamp), 100% var(--open), 100% 0%, 0% 0%, 0% var(--open));
+  clip-path: polygon(calc(50% - 45px) var(--lamp), calc(50% + 45px) var(--lamp), 100% var(--open), 100% 0%, 0% 0%, 0% var(--open));
+}
+
+/* ===== Switches ===== */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+}
+
+/* Without this, "display: flex" would win over the hidden attribute */
+.row[hidden] { display: none; }
+
+.row span { padding-right: 16px; }
+
+.switch { padding: 10px 0; }
+
+.switch i {
+  position: relative;
+  display: block;
+  width: 50px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--switch-off);
+  transition: background-color .3s;
+}
+
+.switch i::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFF;
+  transition: transform .25s;
+}
+
+.switch[aria-checked="true"] i { background: var(--switch-on); }
+.switch[aria-checked="true"] i::after { transform: translateX(22px); }
+
+/* ===== Vibration levels ===== */
+#levels {
+  max-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  transition: max-height .35s, opacity .3s, visibility .35s;
+}
+
+#levels.open { max-height: 10em; visibility: visible; opacity: 1; }
+
+.track { position: relative; height: 48px; }
+
+.track::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  right: 13px;
+  left: 13px;
+  height: 2px;
+  background: var(--text);
+}
+
+.track b {
+  position: absolute;
+  top: 20px;
+  left: 13px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.track b:nth-of-type(2) { left: 50%; }
+.track b:nth-of-type(3) { left: calc(100% - 13px); }
+
+.track input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  background: none;
+}
+
+.track input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--text);
+  border-radius: 50%;
+  background: #7CD7E9;
+}
+
+.names { display: flex; font-size: 13px; }
+.names span { flex: 1; }
+.names span:nth-child(2) { text-align: center; }
+.names span:nth-child(3) { text-align: right; }
+
+/* ===== Balloon: tells that the app can be closed ===== */
+/* It keeps its place while hidden, so the lamp does not jump when tapped */
+#balloon {
+  position: relative;
+  max-width: 290px;
+  margin: 24px auto 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #FFF;
+  color: #04252D;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;   /* lines of similar length; older browsers ignore it */
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Tip of the balloon, pointing to the lamp */
+#balloon::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -9px;
+  border: 9px solid transparent;
+  border-top-color: #FFF;
+  border-bottom: 0;
+}
+
+/* Appears after the light has opened */
+#balloon.open { visibility: visible; opacity: 1; transition: opacity .4s .4s; }
+
+/* ===== Lamp (the logo) ===== */
+#lamp {
+  width: 128px;
+  margin: auto auto 0;
+  padding-top: 28px;
+  transition: transform .15s;
+}
+
+#lamp:active { transform: scale(.94); }
+
+#lamp svg { display: block; width: 100%; height: 119px; }
+
+#lamp ellipse { fill: var(--lens); transition: fill .35s; }
+
+/* While Latris is off, the lens keeps breathing, to show that it is a button */
+body:not(.on):not(.unsupported) #lamp ellipse { animation: breathe 2.4s ease-in-out infinite; }
+
+@keyframes breathe {
+  0%, 100% { fill: #3F8494; }
+  50% { fill: #BAF4FF; }
+}
+
+footer { margin-top: 16px; color: #4F7682; font-size: 9px; line-height: 1.2; text-align: center; }
+
+/* Here the place of the balloon would push the lamp out of the screen, so it only exists while open */
+@media (max-height: 660px) {
+  #balloon:not(.open) { display: none; }
+}
+
+/* Short windows (small phones and split screen): less empty space, so the lamp fits */
+@media (max-height: 540px) {
+  #page { padding-top: 14px; padding-bottom: 8px; }
+  #status { margin-top: 12px; }
+  #hint { margin-bottom: 8px; }
+  #balloon { margin-top: 12px; }
+  #lamp { padding-top: 12px; }
+}
+
+/* This phone cannot run Latris */
+.unsupported #lamp, .unsupported #controls { opacity: .4; pointer-events: none; }
+
+/* ===== No movement: while the page opens, or if the person turned animations off ===== */
+.still, .still *, .still *::after { transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { transition: none !important; animation: none !important; }
+
+  /* Without the breathing, the lens stays bright to call attention */
+  body:not(.on):not(.unsupported) { --lens: #7CD7E9; }
+}

@@ -18,14 +18,15 @@ FOLDER=$(echo "$PACKAGE" | tr . /)   # io.github... -> io/github/...
 echo "1/4 manifest + resources -> APK without code"
 "$BUILD_TOOLS/aapt2" compile --dir "$APP_DIR/res" -o "$OUTPUT/resources.zip"
 "$BUILD_TOOLS/aapt2" link -I "$ANDROID_JAR" --java "$OUTPUT/generated" \
-  --manifest "$APP_DIR/AndroidManifest.xml" -o "$OUTPUT/base.apk" "$OUTPUT/resources.zip"
+  --manifest "$APP_DIR/AndroidManifest.xml" -A "$APP_DIR/screen" \
+  -o "$OUTPUT/base.apk" "$OUTPUT/resources.zip"   # -A puts the HTML, CSS and JS in the APK
 
 echo "2/4 Java -> bytecode"
 javac --release 11 -Xlint:-options -encoding UTF-8 -classpath "$ANDROID_JAR" \
   -d "$OUTPUT/classes" "$APP_DIR/src/$FOLDER"/*.java "$OUTPUT/generated/$FOLDER"/*.java
 
 echo "3/4 bytecode -> DEX (the format Android understands) -> APK"
-"$BUILD_TOOLS/d8" --lib "$ANDROID_JAR" --min-api 33 --output "$OUTPUT" \
+"$BUILD_TOOLS/d8" --lib "$ANDROID_JAR" --min-api 26 --output "$OUTPUT" \
   "$OUTPUT/classes/$FOLDER"/*.class
 # An APK is a zip file, and jar (included with Java) puts the DEX inside it
 jar --update --no-manifest --file "$OUTPUT/base.apk" -C "$OUTPUT" classes.dex

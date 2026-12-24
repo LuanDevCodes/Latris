@@ -26,6 +26,9 @@ class Detector {
     static final long MAX_TIME = 650_000_000L;      // from the 1st to the 4th side, at most 0.65 s
     static final long COOLDOWN = 750_000_000L;      // minimum time between two activations
 
+    // Force used in practice. It is X_LIMIT, unless the phone's sensor measures too little
+    private float xLimit = X_LIMIT;
+
     private int currentSide = 0;             // +1 right, -1 left, 0 none
     private int sides = 0;
     private boolean alreadyFired = false;
@@ -38,6 +41,12 @@ class Detector {
     // Data about the latest movement, for the log
     int countedSides = 0;
     float peakForce = 0;
+
+    // Some phones have sensors with a short range, which would never reach X_LIMIT
+    // For them, 80% of the range is enough
+    void fitTo(float sensorRange) {
+        if (sensorRange > 0) xLimit = Math.min(X_LIMIT, sensorRange * 0.8f);
+    }
 
     // Forgets the current movement, so that the next gesture starts from scratch
     void reset() {
@@ -61,7 +70,7 @@ class Detector {
         }
 
         float force = Math.abs(x);
-        if (force < X_LIMIT) return result;
+        if (force < xLimit) return result;
 
         if (sides == 0) peakForce = 0;
         peakForce = Math.max(peakForce, force);

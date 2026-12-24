@@ -5,8 +5,8 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMyAxaDEzdjlsLTcgN3Y2SDN6TTYgNXYyaDdWNXpNNiA5djJoNVY5eiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMSAxOGw4LTggNCA0LTggOC01IDF6Ii8%2BPC9zdmc%2B" alt="License: GPLv3"></a>
-  <img src="https://img.shields.io/badge/Version-v1.5-brightgreen?logo=git&logoColor=white" alt="Version: v1.5">
-  <img src="https://img.shields.io/badge/Android-13-3DDC84?logo=android&logoColor=white" alt="Android 13">
+  <img src="https://img.shields.io/badge/Version-v2.0-brightgreen?logo=git&logoColor=white" alt="Version: v2.0">
+  <img src="https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white" alt="Android 8 or newer">
   <img src="https://img.shields.io/badge/Java-no%20Gradle-E76F00?logo=openjdk&logoColor=white" alt="Java without Gradle">
   <img src="https://img.shields.io/badge/Root-not%20needed-blue?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik03IDExVjdhNSA1IDAgMCAxIDEwIDB2NCIvPjxwYXRoIGZpbGw9IiNmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTMgMTBoMTh2MTNIM3pNMTAuNSAxNHY1aDN2LTV6Ii8%2BPC9zdmc%2B" alt="Root is not needed">
   <img src="https://img.shields.io/badge/Tested%20on-Galaxy%20M62-8A63D2?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNyAwaDEwYTIgMiAwIDAgMSAyIDJ2MjBhMiAyIDAgMCAxLTIgMkg3YTIgMiAwIDAgMS0yLTJWMmEyIDIgMCAwIDEgMi0yek03LjUgNHYxNGg5VjR6TTEwLjUgMjB2Mmgzdi0yeiIvPjwvc3ZnPg%3D%3D" alt="Tested on the Galaxy M62">
@@ -18,22 +18,36 @@
 
 <p align="center">
   <img src="assets/haja_luz.png" width="240" alt="A wizard on horseback raising a staff that glows in the dark">
+  &nbsp;
+  <img src="assets/latris_en.gif" width="240" alt="Latris being turned on and adjusted. Then, with the screen off, two shakes turn the flashlight on and two more turn it off">
   <br>
   <sub><i>Let there be light</i></sub>
 </p>
 
 ## = Project Description
-Motorola phones turn on the flashlight when you shake them twice. Latris brings a similar feature to the Samsung Galaxy M62, without root.
+Motorola phones turn on the flashlight when you shake them twice. Latris brings a similar feature to other Android phones, without root. It was made and calibrated on a Samsung Galaxy M62.
 
-It has no interface: it is a service that stays in the background, notices the gesture and turns the flashlight on or off, even with the screen off. The project was born from a personal wish and is also a way of studying Java and Android.
+A service stays in the background, notices the gesture and turns the flashlight on or off, even with the screen off. A single, simple screen lets you turn Latris on and off and adjust it. The project was born from a personal wish and is also a way of studying Java and Android.
 
 ## § Features
 - **Double shake**: shake the phone sideways twice, firmly. Repeat to turn it off.
 - **Works with the screen off**: the movement itself wakes the app.
-- **Short vibration**: lets you know when the flashlight turns on or off, even in silent mode.
-- **Daily notification**: from 09:00 onward, a notification tells you whether everything is fine and how long the app has been running.
-- **Starts again by itself**: it comes back after the phone restarts, once you unlock it for the first time.
-- **Privacy**: it does not ask for access to the internet, the camera, your files or your location.
+- **You are in control**: tap the lamp on the screen to turn Latris on or off. Your choice is kept even after the phone restarts.
+- **Vibration in three levels**: light, medium or strong, even in silent mode (but not if Do Not Disturb blocks alarms). You can also turn it off.
+- **Starts again by itself**: if Latris is on, it comes back after the phone restarts, once you unlock it for the first time. Once a day, around 09:00, it also silently checks whether Android has stopped it.
+- **Not intrusive**: it sends no alerts and does not ask for access to the internet, the camera, your files, your location or notifications.
+- **English and Portuguese**: it follows the language of the phone.
+
+## ❏ The Screen
+| What it says | What it means |
+|---|---|
+| **Off** | Latris is off. Tap the lamp to turn it on |
+| **Running** | Everything is fine. The beam of light is blue |
+| **May stop** | Android may stop Latris to save battery. The light turns yellow until you allow unrestricted use |
+| **Screen on only** | The phone has no sensor that can wake it, so the gesture only works while the screen is on, even if locked |
+| **Not supported** | The phone has no flash or no motion sensor |
+
+If the motion sensor has no memory of its own, **Running** also warns that, with the screen off, you may have to repeat the gesture.
 
 ## ° How It Works
 1. **Rest**: the processor sleeps, and the accelerometer stores the readings in its own memory.
@@ -48,13 +62,16 @@ The gesture is accepted when the force hits **4 alternating sides**, with at lea
 |---|---|
 | `app/AndroidManifest.xml` | The app's ID card, with its name, permissions and services |
 | `app/src/.../Detector.java` | Decides whether the movement is the gesture. Does not depend on Android |
-| `app/src/.../Watcher.java` | The service: sensors, flashlight, notifications and log |
-| `app/src/.../WakeReceiver.java` | Restarts the service when the phone starts, and at 09:00 for the notification |
-| `app/res/` | App and notification icons, and the text in English and Portuguese |
+| `app/src/.../Watcher.java` | The service: sensors, flashlight, vibration and log |
+| `app/src/.../WakeReceiver.java` | If Latris is on, restarts the service when the phone starts and at 09:00 |
+| `app/src/.../SettingsProvider.java` | Keeps your choices and finds out what the phone has |
+| `app/src/.../MainActivity.java` | Shows the screen and connects it to Android |
+| `app/screen/` | The screen itself, in HTML, CSS and JavaScript |
+| `app/res/` | Icons, colors, and the notification text in English and Portuguese |
 | `assets/` | Images used in this README |
 | `scripts/` | Build, sign and install the app, and view the log |
 | `tools/common.sh` | Functions used by the scripts |
-| `config.sh` | Phone model, names and paths |
+| `config.sh` | Names and paths used by the scripts |
 
 ## + How to Build and Install
 
@@ -135,15 +152,17 @@ The phone's serial number should appear with `device` next to it. If it shows `u
 ```bash
 scripts/install.sh
 ```
-The "Latris is running" notification appears on the phone. Unplug the cable, shake the phone twice and let there be light!
+The app opens on the phone. Tap the lamp to turn Latris on, allow unrestricted use, unplug the cable, shake the phone twice and let there be light!
+
+On Android 8 to 12, a permanent "Latris is running" notification appears while it is on, because Android requires it. From Android 13 on, it stays hidden, but Latris still appears in the list of active apps, at the bottom of the notification panel. Tapping **Stop** there closes it until you open the app, until about 09:00 or until the phone restarts.
 
 ### Script summary
 | Script | What it does |
 |---|---|
-| `build.sh` | Turns the Java code into an unsigned APK |
+| `build.sh` | Turns the code and the screen into an unsigned APK |
 | `sign.sh` | Signs the APK. The first time, it creates the key and asks for a password |
-| `install.sh` | Installs the app, allows its notifications, starts the service and sets its battery usage to "unrestricted", which may increase consumption |
-| `view-log.sh` | Shows the app status and the latest gestures |
+| `install.sh` | Installs the app and opens it |
+| `view-log.sh` | Shows the app status and the latest gestures, while Latris is on |
 
 ### Custom paths (optional)
 Most people can skip this. If your ADB or your signing key is somewhere else, create a file named `config.local.sh` next to `config.sh`, with only the lines you need:
@@ -175,7 +194,10 @@ scripts/view-log.sh
 `scripts/view-log.sh readings` shows the accelerometer readings for each case, which are useful for calibration.
 
 ## ! Limitations
-- **A single phone**: it was tested only on the Galaxy M62 (SM-M625F) with Android 13, and the scripts refuse other models. To try another one, change `MODEL_PATTERN` in `config.sh`. The phone needs at least one of the two sensors that wake the app. I do not plan to test other models for now.
+- **Tested on one phone so far**: the app can be installed on any phone with Android 8 or newer, but I could only test it on the Galaxy M62 (SM-M625F) with Android 13. If something is missing on your phone, the app tells you on the screen.
+- **Other brands**: some of them close background apps on their own, even with unrestricted use allowed. On Xiaomi, Redmi and POCO, also allow "Autostart", or Latris may not come back after a restart. See the steps for each brand at [dontkillmyapp.com](https://dontkillmyapp.com). The sensitivity may also feel different.
+- **Phones that notice little movement**: some have only the "tilt" sensor, which wakes the app when the phone turns, and not when it is just shaken. With the screen off, tilt the phone first or repeat the gesture.
+- **Motorola phones**: turn off Motorola's own gesture ("Fast flashlight") before turning Latris on. With both on, one turns the flashlight on and the other turns it off.
 - **Fast circles** (from about 2.3 turns per second, depending on their size) triggered the flashlight in simulations.
 - **Slow gestures** may not be recognized.
 - **Battery**: everyday battery use has not been fully measured yet. I will look into it more carefully over time.

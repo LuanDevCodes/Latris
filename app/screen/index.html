@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Latris - toggles the flashlight with a double shake
+     SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Latris</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- The text comes from script.js, in the language of the phone (data-text = name of the text) -->
+<body class="still">
+
+  <!-- Beam of light that comes out of the lamp and fills the screen -->
+  <div id="beam"></div>
+
+  <main id="page">
+    <h1>Latris</h1>
+
+    <p id="status" role="status"></p>
+    <p id="hint"></p>
+
+    <div id="controls">
+      <div class="row">
+        <span id="battery-label" data-text="unrestricted"></span>
+        <button id="battery" class="switch" role="switch" aria-labelledby="battery-label"><i></i></button>
+      </div>
+
+      <div class="row" id="vibration-row">
+        <span id="vibration-label" data-text="vibration"></span>
+        <button id="vibration" class="switch" role="switch" aria-labelledby="vibration-label"><i></i></button>
+      </div>
+
+      <!-- Only appears while the vibration is on -->
+      <div id="levels">
+        <div class="track">
+          <b></b><b></b><b></b>
+          <input id="level" type="range" min="0" max="2" step="1">
+        </div>
+        <div class="names">
+          <span data-text="light"></span><span data-text="medium"></span><span data-text="strong"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Only appears while Latris is working -->
+    <p id="balloon" data-text="canClose"></p>
+
+    <!-- The logo is the button that turns Latris on and off -->
+    <button id="lamp" role="switch" aria-label="Latris">
+      <svg viewBox="10 16 412 384" aria-hidden="true">
+        <ellipse cx="216" cy="208" rx="187.5" ry="173.5" stroke="#000" stroke-width="25"/>
+        <path d="M154.2 286.4 118.9 242.1 149.7 163.8 236.6 277.4Z"/>
+        <path d="M176.5 143 264.6 256.4 244.1 272.4 156 158.9Z"/>
+        <path d="M244.3 86 226 142.9 233.7 145.3 252 88.5Z"/>
+        <path d="M305.6 132 256 165.2 260.5 171.9 310.1 138.7Z"/>
+        <path d="M335.3 201 276 207.8 276.9 215.9 336.3 209Z"/>
+      </svg>
+    </button>
+
+    <footer>LuanDevCodes</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
