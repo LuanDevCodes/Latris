@@ -220,5 +220,9 @@ This software is distributed in the hope that it will be useful, but WITHOUT ANY
 
 ---
 
+***Note:*** as I mentioned at the beginning of the project description, this project stemmed from a personal need to solve a specific problem that I have. Throughout the development process, I was able to learn more and gain some understanding of Java and the Android OS itself. However, while building this was a significant experience for me, it does not make me an expert in the language or the operating system, a point worth noting, given that my day-to-day work primarily involves other languages ​​(like JS, Python, and C#). Therefore, please feel free to offer suggestions or corrections, I am always open to discussion, as it helps the project continue to improve more and more :D
+
+---
+
 **Developed by LuanDevCodes** <br>
 *Ad Infinitum*
